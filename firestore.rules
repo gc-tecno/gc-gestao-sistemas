@@ -1,0 +1,89 @@
+rules_version = '2';
+// Gestão de Sistemas: quem pode ler e gravar o quê.
+// Só o gestor lê e grava os dados de vendas.
+// Cole este texto inteiro em Firestore Database > Regras > Publicar.
+// A CADA COLEÇÃO NOVA no app, acrescente um bloco "match" aqui: o que não está listado fica bloqueado.
+//
+// ANTES DE PUBLICAR NO CONSOLE: na função emailDoGestor() (logo abaixo), troque 'EMAIL_DO_GESTOR' pelo
+// e-mail do gestor combinado com o cliente, em letras minúsculas, mantendo as aspas simples.
+// Só esse e-mail consegue fazer o "Primeiro acesso" e virar gestor.
+// SEM A TROCA, NINGUÉM CONSEGUE VIRAR GESTOR (o Primeiro acesso é recusado para todos).
+// Faça a troca só no texto colado no Console (ou num arquivo do cliente fora da pasta app/):
+// esta pasta vai para a internet e não deve ter e-mail de ninguém.
+// Num projeto que já tem dono, pode colar sem trocar: o Primeiro acesso fica travado para todos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function caminhoEu() { return /databases/$(database)/documents/usuarios/$(request.auth.uid); }
+    function temPerfil() { return logado() && exists(caminhoEu()); }
+    function eu() { return get(caminhoEu()).data; }
+    function ativo() { return temPerfil() && eu().ativo == true; }
+    function gestor() { return ativo() && eu().papel == 'gestor'; }
+    function dono() { return /databases/$(database)/documents/sistema/dono; }
+    // Só o e-mail combinado com o cliente pode virar o primeiro gestor (troque EMAIL_DO_GESTOR, veja o topo).
+    // E-mail confirmado: o modelo entra com e-mail e senha, e o Firebase não confirma o e-mail nesse
+    // cadastro; exigir confirmação aqui travaria o Primeiro acesso. Por isso o cliente faz o Primeiro
+    // acesso logo depois de as regras serem publicadas (veja NOVO-CLIENTE.md).
+    // Se o app usar login com Google (o e-mail já chega confirmado), acrescente na linha abaixo:
+    //   && request.auth.token.email_verified == true
+    function emailDoGestor() { return logado() && request.auth.token.email == 'EMAIL_DO_GESTOR'; }
+    // LINHA SAÚDE (dado sensível): 'sim' liga o aceite do consentimento e o "Excluir todos os meus dados".
+    // Tem que ser igual ao SAUDE do index.html.
+    function linhaSaude() { return 'nao' == 'sim'; }
+
+    // Marca do primeiro gestor: criada uma única vez, no primeiro acesso.
+    match /sistema/dono {
+      allow read: if true;
+      allow create: if emailDoGestor()
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(caminhoEu()).data.papel == 'gestor';
+      allow update, delete: if false;
+    }
+
+    match /usuarios/{uid} {
+      allow read: if gestor() || (logado() && request.auth.uid == uid);
+      // O gestor cadastra todos. A única exceção é o primeiro gestor, criado junto com sistema/dono,
+      // e só pelo e-mail combinado.
+      allow create: if gestor()
+        || (emailDoGestor() && request.auth.uid == uid
+            && request.resource.data.papel == 'gestor'
+            && !exists(dono()) && existsAfter(dono()));
+      allow update, delete: if gestor();
+    }
+
+    match /config/{id} {
+      allow read: if ativo();
+      allow write: if gestor();
+    }
+
+    // Vendas dos apps: só o gestor (o Guto) lê e grava.
+    match /produtos/{id} { allow read, write: if gestor(); }
+    match /entregas/{id} { allow read, write: if gestor(); }
+    match /clientes/{id} { allow read, write: if gestor(); }
+    match /vendas/{id} { allow read, write: if gestor(); }
+    match /tarefas/{id} { allow read, write: if gestor(); }
+    match /despesas/{id} { allow read, write: if gestor(); }
+
+    // Linha SAÚDE: marca de quem usou "Excluir todos os meus dados" (só uid e data, nenhum dado de saúde).
+    // A restauração de backup pula os registros dessa pessoa lançados até essa data. Cada um grava só a própria;
+    // o gestor só lê (para restaurar). Ninguém apaga: a marca é o registro do pedido de exclusão.
+    match /excluidos/{uid} {
+      allow read: if gestor() || (logado() && request.auth.uid == uid);
+      allow create, update: if linhaSaude() && ativo() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'em'])
+        && request.resource.data.uid == uid && request.resource.data.em is string;
+      allow delete: if false;
+    }
+
+    // Linha SAÚDE: aceite do consentimento de cada pessoa (versão do texto e data).
+    // Cada um grava e apaga só o próprio; o gestor só lê (ninguém aceita no lugar de outro).
+    match /consentimentos/{uid} {
+      allow read: if gestor() || (logado() && resource.data.uid == request.auth.uid);
+      allow create, update: if linhaSaude() && ativo() && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'versao', 'em'])
+        && request.resource.data.versao is string && request.resource.data.em is string;
+      allow delete: if logado() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

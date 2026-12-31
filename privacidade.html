@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviso de privacidade · Gestão de Sistemas</title>
+<meta name="theme-color" content="#3B2A1E">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="empresa.js"></script>
+<style>
+/* Mesmas cores do index.html. Funciona sem internet: o sw.js guarda esta página e o empresa.js. */
+:root{color-scheme:light dark;
+--barra:#3B2A1E;--dest:#C08A52;--destInk:#2A1D14;
+--bg:light-dark(#F6F2EC,#16110D);--card:light-dark(#FFFFFF,#211A14);--ink:light-dark(#2A1D14,#F3E9DD);
+--mut:light-dark(#6B5F56,#B7AA9B);--line:light-dark(#E5DCD0,#3A2E24);--sideink:#F3E9DD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2{font-family:Oswald,Bahnschrift,sans-serif;font-weight:600;line-height:1.15;margin:0 0 8px}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:20px}
+a{color:inherit}
+header{background:var(--barra);color:var(--sideink);padding:14px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-family:Oswald,sans-serif;font-size:20px;font-weight:600}header span{font-size:13px;opacity:.8;display:block}
+.voltar{background:var(--dest);color:var(--destInk);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+main{padding:24px clamp(16px,4vw,40px) 40px;max-width:820px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card p{margin:0 0 8px}.card ul{margin:0 0 8px;padding-left:20px}.card li{margin-bottom:4px}
+.mut{color:var(--mut);font-size:14px}
+.rodape-gc{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+:focus-visible{outline:3px solid var(--dest);outline-offset:2px}
+/* Partes que dependem do modo (online/offline) e da linha SAÚDE: o criar_app.py preenche os atributos do <body>
+<main>
+<p><a href="./">Voltar ao app</a></p>
+<h1>Aviso de privacidade · Gestão de Sistemas</h1>
+<section class="card"><h2>Para que serve</h2><p>Controle das vendas dos apps GC Sistemas. É um app de uso de quem vende: cada pessoa que abre o endereço vê só o que ela mesma lançou.</p></section>
+<section class="card"><h2>O que o app guarda</h2><ul>
+<li>De clientes: nome, WhatsApp, como chegou e observações.</li>
+<li>Das vendas: app, plano, número do aparelho, valor, pagamento e endereço da cópia do cliente.</li>
+<li>Tarefas, despesas e ajustes.</li></ul></section>
+<section class="card"><h2>Onde os dados ficam</h2>
+<p><b>Sem banco cadastrado</b> (o normal hoje): só neste aparelho. Nada é enviado. Limpar os dados do navegador apaga tudo, por isso faça o backup em Ajustes.</p>
+<p><b>Com banco cadastrado</b> (Ajustes &gt; Banco e conta): no Google Firebase do próprio dono do app, com login, e uma cópia no aparelho.</p>
+<p>As letras (fontes) da tela vêm do Google Fonts, que recebe o endereço de internet (IP) do aparelho.</p></section>
+<section class="card"><h2>Pedidos sobre seus dados (LGPD)</h2><p>Se você é cliente e quer ver, corrigir ou apagar seus dados, peça a quem lhe vendeu o app.</p></section>
+<p class="mut">Última atualização: 31/12/2026.</p>
+</main>
+</body>
+</html>

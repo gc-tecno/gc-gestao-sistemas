@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão de Sistemas</title>
+<meta name="description" content="GC Sistemas · vendas dos apps">
+<meta name="theme-color" content="#3B2A1E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="empresa.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--barra:#3B2A1E;--dest:#8F5C2B;
+--bg:light-dark(#F3F1EE,#14100D);--surf:light-dark(#fff,#1E1813);--sunk:light-dark(#ECE8E2,#2A221C);--ink:light-dark(#221A14,#F1EAE2);--mut:light-dark(#6B5F56,#A99D92);--line:light-dark(#E2DCD4,#3A3029);
+--side:light-dark(var(--barra),color-mix(in srgb,var(--barra) 40%,#000));--wood:light-dark(var(--dest),color-mix(in srgb,var(--dest) 60%,#fff));
+--pos:light-dark(#1F7A4A,#5CC08A);--neg:light-dark(#B03A2E,#F07A6A);--warn:light-dark(#9A5B00,#E8A93A)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Bahnschrift,sans-serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:24px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wood);outline-offset:2px}
+.mut{color:var(--mut);font-size:13px}.neg{color:var(--neg)}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#F3E9DD;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.marca{padding:0 8px 14px;border-bottom:1px solid #ffffff22;margin-bottom:10px}.marca b{font:600 19px Oswald,sans-serif;display:block}.marca small{opacity:.75}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;justify-content:space-between;gap:8px;border:0;background:none;color:inherit;opacity:.82;padding:10px;border-radius:8px;text-align:left;font-weight:500;min-height:42px}
+.nav button:hover{background:#ffffff14;opacity:1}
+.nav button[aria-current=page]{background:color-mix(in srgb,var(--dest) 78%,#fff);color:#fff;opacity:1}
+.bdg{background:#B03A2E;color:#fff;border-radius:99px;font-size:12px;padding:0 7px;font-weight:700}
+.ver{opacity:.7;font-size:13px;padding:12px 8px}
+.top{display:flex;gap:8px;align-items:center;padding:12px max(16px,2.4vw);background:var(--surf);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:3}
+.top h1{margin-right:auto}
+main{padding:20px max(16px,2.4vw) 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1360px;align-content:start}
+.btn{border:1px solid var(--line);background:var(--surf);padding:8px 14px;border-radius:99px;font-weight:600;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+.btn.pri{background:var(--dest);border-color:var(--dest);color:#fff}.btn.perigo{color:var(--neg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tile{border:0;text-align:left;color:#fff;border-radius:12px;padding:14px 16px;display:grid;gap:4px;min-height:104px;align-content:space-between}
+.tile small{font-weight:600;font-size:14px}.tile strong{font:600 32px/1 Oswald,sans-serif;font-variant-numeric:tabular-nums}.tile em{font-style:normal;font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ph{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.li .grow{flex:1 1 180px}.li b,.li .mut{display:block;overflow-wrap:anywhere}
+.abre{border:0;background:none;text-align:left;padding:0}.abre:hover b{color:var(--wood)}
+.pill{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sunk);color:var(--mut);white-space:nowrap}
+.pill.ok{color:var(--pos)}.pill.atras{color:var(--neg)}.pill.hoje{color:var(--warn)}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;align-items:start}
+.col{background:var(--sunk);border-radius:10px;padding:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.kc{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:9px;display:grid;gap:6px}
+.kc select{width:100%;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.bar{height:10px;background:var(--sunk);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--wood)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select.f,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:42px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surf);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:92vh;padding:18px}dialog::backdrop{background:#0008}
+.bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw}
+.entrada{min-height:100vh;display:grid;place-items:center;padding:20px}.entrada .panel{width:min(420px,100%)}
+.rodape-gc{color:var(--mut);font-size:13px;text-align:center}.rodape-gc a{color:inherit}
+details{border-top:1px solid var(--line);padding:8px 0}summary{font-weight:600;cursor:pointer}
+@media (max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr);align-content:start}
+ .side{height:auto;position:static;padding:8px}.marca,.ver{display:none}
+ .nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;flex:none}
+ .g2{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<dialog id="dlg"></dialog>
+<script type="module">
+// Gestão de Sistemas · GC Sistemas: vendas dos apps. Só administra as vendas: NÃO altera nenhum app.
+// Fala com o banco apenas pelas funções de dados.js.
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+import * as API from './dados.js';
+
+const APP={id:'gc-gestao-sistemas',nome:'Gestão de Sistemas',versao:'0.3.0'};
+const EMP=window.GC_EMPRESA||{};
+const COLECOES=['produtos','entregas','clientes','vendas','tarefas','despesas','config'];
+const ETAPAS=[['interessado','Interessado'],['testando','Testando'],['proposta','Proposta'],['vendido','Vendido'],['perdido','Perdido']];
+const PAGTOS=['Pendente','Pix','Cartão','Dinheiro','Cortesia'];
+const PLATS=['Android','iPhone','Web / PC'];
+const SITS=['À venda','Em preparo','Ideia'];
+const ORIGENS=['Indicação','Instagram','WhatsApp','Colega de trabalho','Site','Outro'];
+const MOTIVOS=['Preço','Não respondeu','Falta função','Aparelho não compatível','Desistiu','Outro'];
+
+const S={user:null,perfil:null,tela:'inicio',paradas:[],oculto:false,busca:'',pasta:null,
+  produtos:[],entregas:[],clientes:[],vendas:[],tarefas:[],despesas:[],config:{}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hoje=()=>iso(new Date());
+const maisDias=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fData=d=>d?d.split('-').reverse().join('/'):'';
+const num=v=>{if(typeof v==='number')return v;const s=String(v??'').replace(/[^\d,.-]/g,'');return Number(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s)||0};
+const R$=v=>S.oculto?'R$ •••':num(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const soma=(l,f=x=>x.valor)=>l.reduce((a,x)=>a+num(f(x)),0);
+const sem=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const prod=id=>S.produtos.find(p=>p.id===id);
+const cli=id=>S.clientes.find(c=>c.id===id);
+const nomeProd=id=>prod(id)?.nome||'(app removido)';
+const nomeCli=id=>cli(id)?.nome||'(sem cliente)';
+const planos=p=>String(p?.planos||'').split('\n').map(l=>{const [n,v]=l.split('=');return {nome:(n||'').trim(),preco:num(v)}}).filter(x=>x.nome);
+const vendidas=()=>S.vendas.filter(v=>v.etapa==='vendido');
+const recebidas=()=>vendidas().filter(v=>!['Pendente','Cortesia'].includes(v.pagamento));
+const aReceber=()=>vendidas().filter(v=>v.pagamento==='Pendente');
+const entregaDe=v=>S.entregas.find(e=>e.produtoId===v.produtoId&&sem(e.plano)===sem(v.plano)&&e.plataforma===v.plataforma);
+const antigos=()=>vendidas().filter(v=>{const e=entregaDe(v);return e&&e.versao&&v.versao&&v.versao!==e.versao});
+const retornos=()=>S.tarefas.filter(t=>!t.feito&&t.prazo&&t.prazo<=hoje());
+const zap=(c,msg)=>{let n=String(c?.whatsapp||'').replace(/\D/g,'');if(!n)return '';if(n.length<=11)n='55'+n;return 'https://wa.me/'+n+(msg?'?text='+encodeURIComponent(msg):'')};
+const linkOk=u=>/^https:\/\//i.test(u||'')?u:'';
+function aviso(t){const d=document.createElement('div');d.className='aviso';d.setAttribute('role','status');d.textContent=t;($('#dlg').open?$('#dlg'):document.body).append(d);setTimeout(()=>d.remove(),3500)}
+function msgErro(e){const c=e&&e.code||'';
+  if(c.startsWith('gc/'))return String(e.message||'');
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'E-mail ou senha não conferem.';
+  if(c.includes('email-already-in-use'))return 'Esse e-mail já tem login.';
+  if(c.includes('weak-password'))return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(c.includes('permission-denied'))return 'Você não tem permissão para isso.';
+  if(c.includes('network'))return 'Sem internet. Tente de novo.';
+  return 'Algo deu errado: '+(e&&e.message||c)}
+const rodapeGC=()=>`<p class="rodape-gc"><a href="privacidade.html">Aviso de privacidade</a><br>${esc(EMP.razaoGC||'GC Sistemas')}</p>`;
+async function salvar(ops,ok){try{const r=await API.lote(ops);aviso(r==='fila'?'Sem internet: vai ser enviado quando a conexão voltar.':ok);return true}catch(e){aviso(msgErro(e));return false}}
+const novo=(col,data)=>({col,id:API.novoId(col),op:'set',data:{...data,criadoEm:new Date().toISOString()}});
+
+// ---------- formulário em janela ----------
+// campos: {k,l,t:'text'|'date'|'area'|'sel'|'sim',op:[[valor,rotulo]],req,v}
+function formulario(titulo,campos,salvarFn,apagarFn){
+  const d=$('#dlg');if(d.open)d.close();
+  const campo=c=>{const v=c.v??'',id='f_'+c.k,r=c.req?'required':'';
+    if(c.t==='sel')return `<select class="f" id="${id}" ${r}>${c.op.map(([o,n])=>`<option value="${esc(o)}" ${String(o)===String(v)?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+    if(c.t==='sim')return `<select class="f" id="${id}"><option value="">Não</option><option value="1" ${v?'selected':''}>Sim</option></select>`;
+    if(c.t==='area')return `<textarea id="${id}" rows="3" ${r}>${esc(v)}</textarea>`;
+    return `<input id="${id}" type="${c.t||'text'}" value="${esc(v)}" ${r}>`};
+  d.innerHTML=`<form><h3>${esc(titulo)}</h3>${campos.map(c=>`<label for="f_${c.k}">${esc(c.l)}</label>${campo(c)}`).join('')}
+    <div class="bts"><button class="btn pri">Salvar</button><button type="button" class="btn" data-f="fechar">Cancelar</button>${apagarFn?'<button type="button" class="btn perigo" data-f="apagar">Apagar</button>':''}</div></form>`;
+  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();
+    const o=Object.fromEntries(campos.map(c=>{const v=d.querySelector('#f_'+c.k).value.trim();return [c.k,c.t==='sim'?!!v:v]}));
+    if(await salvarFn(o)!==false)d.close()};
+  d.querySelector('[data-f=fechar]').onclick=()=>d.close();
+  const a=d.querySelector('[data-f=apagar]');if(a)a.onclick=async()=>{if(confirm('Apagar para sempre?')){await apagarFn();d.close()}};
+  d.showModal();
+}
+// O app que está à venda por aparelho (o da planilha) vem primeiro nas listas.
+const peso=p=>((p.situacao||SITS[0])===SITS[0]?0:2)+(String(p.entrega).startsWith('Arquivo')?0:1);
+const emOrdem=()=>[...S.produtos].sort((a,b)=>peso(a)-peso(b));
+const opProd=()=>emOrdem().map(p=>[p.id,p.nome]);
+const opCli=()=>[['','— cliente novo (preencha o nome abaixo) —'],...S.clientes.map(c=>[c.id,c.nome])];
+
+function formVenda(v){
+  if(!S.produtos.length){aviso('Cadastre um app primeiro (tela Apps).');return}
+  const x=v||{data:hoje(),etapa:'vendido',produtoId:emOrdem()[0].id,pagamento:'Pix',plataforma:'Android'};
+  const nomes=[...new Set(S.produtos.flatMap(p=>planos(p).map(y=>y.nome)))];
+  formulario(v?'Venda':'Nova venda ou interesse',[
+    {k:'clienteId',l:'Cliente',t:'sel',op:opCli(),v:x.clienteId},
+    ...(v?[]:[{k:'nome',l:'Nome do cliente novo'},{k:'whatsapp',l:'WhatsApp do cliente novo',t:'tel'},{k:'origem',l:'Como chegou (cliente novo)',t:'sel',op:ORIGENS.map(o=>[o,o])}]),
+    {k:'produtoId',l:'App',t:'sel',op:opProd(),v:x.produtoId},
+    {k:'plano',l:'Plano',t:'sel',op:[['','—'],...nomes.map(n=>[n,n])],v:x.plano},
+    {k:'plataforma',l:'Plataforma',t:'sel',op:PLATS.map(o=>[o,o]),v:x.plataforma},
+    {k:'etapa',l:'Etapa',t:'sel',op:ETAPAS,v:x.etapa},
+    {k:'data',l:'Data',t:'date',v:x.data,req:1},
+    {k:'valor',l:'Valor (R$) — vazio usa o preço do plano',v:x.valor||''},
+    {k:'pagamento',l:'Pagamento',t:'sel',op:PAGTOS.map(o=>[o,o]),v:x.pagamento},
+    {k:'aparelho',l:'Número do aparelho',v:x.aparelho},
+    {k:'enviado',l:'Código / acesso enviado?',t:'sim',v:x.enviado},
+    {k:'versao',l:'Versão entregue — vazio usa a atual',v:x.versao},
+    {k:'endereco',l:'Endereço da cópia do cliente (se for cópia própria)',t:'url',v:x.endereco},
+    {k:'motivo',l:'Motivo (se perdido)',t:'sel',op:[['','—'],...MOTIVOS.map(o=>[o,o])],v:x.motivo},
+    {k:'obs',l:'Observações',t:'area',v:x.obs},
+  ],async o=>{
+    const p=prod(o.produtoId),ops=[];let {nome,whatsapp,origem,...d}=o;
+    if(planos(p).length&&!planos(p).some(y=>y.nome===d.plano)){aviso('Escolha um plano de '+p.nome+': '+planos(p).map(y=>y.nome).join(', ')+'.');return false}
+    if(!d.clienteId){if(!nome){aviso('Escolha o cliente ou escreva o nome do novo.');return false}
+      const c=novo('clientes',{nome,whatsapp,origem,obs:''});ops.push(c);d.clienteId=c.id}
+    if(d.valor===''&&d.pagamento!=='Cortesia')d.valor=planos(p).find(y=>y.nome===d.plano)?.preco||0;
+    d.valor=num(d.valor);
+    if(d.etapa==='vendido'&&!d.versao)d.versao=entregaDe(d)?.versao||'';
+    const id=v?v.id:API.novoId('vendas');
+    ops.push({col:'vendas',id,op:'set',data:{...d,criadoEm:v?.criadoEm||new Date().toISOString()}});
+    // Retorno automático (como no GC Gestão): 2 dias para interesse/teste, 3 para proposta; fecha ao sair do funil.
+    ops.push(...opsRetorno(id,d));
+    return salvar(ops,'Salvo.');
+  },v&&v.id&&(()=>salvar([{col:'vendas',id:v.id,op:'delete'},...S.tarefas.filter(t=>t.vendaId===v.id).map(t=>({col:'tarefas',id:t.id,op:'delete'}))],'Apagado.')));
+}
+function opsRetorno(vendaId,d){
+  const abertas=S.tarefas.filter(t=>t.vendaId===vendaId&&!t.feito);
+  if(['vendido','perdido'].includes(d.etapa))return abertas.map(t=>({col:'tarefas',id:t.id,op:'update',data:{feito:true}}));
+  const antes=S.vendas.find(v=>v.id===vendaId);
+  if(antes&&antes.etapa===d.etapa)return [];
+  return [...abertas.map(t=>({col:'tarefas',id:t.id,op:'delete'})),
+    novo('tarefas',{titulo:'Retornar: '+nomeProd(d.produtoId),prazo:maisDias(d.etapa==='proposta'?3:2),feito:false,clienteId:d.clienteId,vendaId})];
+}
+async function mudarEtapa(id,etapa){
+  const v=S.vendas.find(x=>x.id===id);if(!v)return;
+  // Vendido e perdido precisam de dados (pagamento, motivo): abre a venda já na etapa nova.
+  if(etapa==='vendido'||etapa==='perdido'){desenhar();return formVenda({...v,etapa,data:hoje()})}
+  await salvar([{col:'vendas',id,op:'update',data:{etapa}},...opsRetorno(id,{...v,etapa})],'Movido.');
+}
+function formCliente(c){
+  formulario(c?'Cliente':'Novo cliente',[
+    {k:'nome',l:'Nome',v:c?.nome,req:1},{k:'whatsapp',l:'WhatsApp (com DDD)',t:'tel',v:c?.whatsapp},
+    {k:'origem',l:'Como chegou',t:'sel',op:ORIGENS.map(o=>[o,o]),v:c?.origem},{k:'obs',l:'Observações',t:'area',v:c?.obs}],
+    o=>salvar([c?{col:'clientes',id:c.id,op:'update',data:o}:novo('clientes',o)],'Salvo.'),
+    c&&(()=>salvar([{col:'clientes',id:c.id,op:'delete'},...S.tarefas.filter(t=>t.clienteId===c.id).map(t=>({col:'tarefas',id:t.id,op:'delete'}))],'Cliente apagado. As vendas ficam sem o nome.')));
+}
+function formProduto(p){
+  formulario(p?'App':'Novo app',[
+    {k:'nome',l:'Nome do app',v:p?.nome,req:1},{k:'situacao',l:'Situação',t:'sel',op:SITS.map(o=>[o,o]),v:p?.situacao},
+    {k:'entrega',l:'Como é entregue',t:'sel',op:[['Arquivo por aparelho','Arquivo por aparelho (APK / iPhone)'],['Cópia por cliente','Cópia própria por cliente'],['Acesso online','Acesso online']],v:p?.entrega},
+    {k:'planos',l:'Planos e preços, um por linha (ex.: Premium = 100)',t:'area',v:p?.planos},
+    {k:'obs',l:'Observações',t:'area',v:p?.obs}],
+    o=>salvar([p?{col:'produtos',id:p.id,op:'update',data:o}:novo('produtos',o)],'Salvo.'),
+    p&&!S.vendas.some(v=>v.produtoId===p.id)&&(()=>salvar([{col:'produtos',id:p.id,op:'delete'},...S.entregas.filter(e=>e.produtoId===p.id).map(e=>({col:'entregas',id:e.id,op:'delete'}))],'Apagado.')));
+}
+function formEntrega(e,produtoId){
+  const p=prod(e?e.produtoId:produtoId);
+  formulario((e?'Versão · ':'Nova versão · ')+p.nome,[
+    {k:'plano',l:'Plano',t:'sel',op:[['','—'],...planos(p).map(y=>[y.nome,y.nome])],v:e?.plano},
+    {k:'plataforma',l:'Plataforma',t:'sel',op:PLATS.map(o=>[o,o]),v:e?.plataforma},
+    {k:'versao',l:'Versão atual (ex.: 1.0.0)',v:e?.versao,req:1},
+    {k:'pasta',l:'Pasta no PC',v:e?.pasta},{k:'drive',l:'Link do Drive (https://)',t:'url',v:e?.drive},
+    {k:'instalar',l:'Link de instalação (https://)',t:'url',v:e?.instalar},{k:'roteiro',l:'Roteiro / observações',t:'area',v:e?.roteiro}],
+    o=>salvar([e?{col:'entregas',id:e.id,op:'update',data:o}:novo('entregas',{...o,produtoId})],'Salvo.'),
+    e&&(()=>salvar([{col:'entregas',id:e.id,op:'delete'}],'Apagado.')));
+}
+const formTarefa=t=>formulario(t?'Tarefa':'Nova tarefa',[{k:'titulo',l:'O que fazer',v:t?.titulo,req:1},{k:'prazo',l:'Quando',t:'date',v:t?.prazo||hoje()},
+  {k:'clienteId',l:'Cliente',t:'sel',op:[['','—'],...S.clientes.map(c=>[c.id,c.nome])],v:t?.clienteId}],
+  o=>salvar([t?{col:'tarefas',id:t.id,op:'update',data:o}:novo('tarefas',{...o,feito:false})],'Salvo.'),t&&(()=>salvar([{col:'tarefas',id:t.id,op:'delete'}],'Apagado.')));
+const formDespesa=x=>formulario(x?'Despesa':'Nova despesa',[{k:'desc',l:'Descrição (ex.: domínio, loja, anúncio)',v:x?.desc,req:1},{k:'valor',l:'Valor (R$)',v:x?.valor,req:1},{k:'data',l:'Data',t:'date',v:x?.data||hoje(),req:1},
+  {k:'produtoId',l:'App',t:'sel',op:[['','Geral'],...opProd()],v:x?.produtoId}],
+  o=>{o.valor=num(o.valor);return salvar([x?{col:'despesas',id:x.id,op:'update',data:o}:novo('despesas',o)],'Salvo.')},x&&(()=>salvar([{col:'despesas',id:x.id,op:'delete'}],'Apagado.')));
+
+// ---------- apps iniciais ----------
+async function appsIniciais(){
+  const tom=novo('produtos',{nome:'Tom Horas',situacao:'À venda',entrega:'Arquivo por aparelho',planos:'Básico = 0\nPremium = 0',obs:'Preencha os preços.'}),ops=[tom];
+  const base='F:\\GC_IA\\04_APKS\\Tom_Controle_de_Horas\\App_Atualizados';
+  for(const [plano,pn] of [['Básico','Basica'],['Premium','Premium']])for(const pl of ['Android','iPhone'])
+    ops.push(novo('entregas',{produtoId:tom.id,plano,plataforma:pl,versao:'0.2.6',pasta:base+'\\Instalacao '+pn+'_'+(pl==='iPhone'?'Iphone':pl),drive:'',instalar:'',roteiro:''}));
+  ops.push(novo('produtos',{nome:'GC Frotas',situacao:'Em preparo',entrega:'Cópia por cliente',planos:'',obs:''}));
+  await salvar(ops,'Apps cadastrados. Confira preços e links.');
+}
+
+// ---------- conferir a pasta das versões (SÓ LEITURA) ----------
+function guardaPasta(valor){return new Promise(res=>{try{const r=indexedDB.open(APP.id+'-pasta',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('p');
+  r.onsuccess=()=>{const s=r.result.transaction('p','readwrite').objectStore('p'),q=valor?s.put(valor,'h'):s.get('h');q.onsuccess=()=>res(valor||q.result);q.onerror=()=>res(null)};
+  r.onerror=()=>res(null)}catch(e){res(null)}})}
+const versaoMaior=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]>y[i];return false};
+function lerNome(caminho){
+  const c=sem(caminho),n=c.split('/').pop(),v=n.match(/(\d+\.\d+\.\d+)\.(apk|zip)$/);if(!v)return null;
+  const plataforma=n.includes('iphone')?'iPhone':v[2]==='apk'?'Android':'';
+  const plano=n.includes('premium')?'premium':n.includes('basic')?'basico':'';
+  return plataforma?{versao:v[1],plano,plataforma,arquivo:caminho}:null;
+}
+async function conferirPasta(outra){
+  if(!window.showDirectoryPicker)return aviso('Conferir pasta só funciona no Chrome ou Edge do PC. No celular use o link do Drive.');
+  try{
+    let h=outra?null:await guardaPasta();
+    if(h&&await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')h=null;
+    if(!h){h=await window.showDirectoryPicker({mode:'read'});await guardaPasta(h)}
+    const achados=[];
+    const andar=async(dir,cam,n)=>{for await(const [nome,x] of dir.entries()){
+      if(x.kind==='file'){const a=lerNome(cam+'/'+nome);if(a)achados.push(a)}
+      else if(n<2&&!sem(nome).includes('antig'))await andar(x,cam+'/'+nome,n+1)}};
+    await andar(h,h.name,0);
+    S.pasta={nome:h.name,achados};desenhar();
+  }catch(e){if(e.name!=='AbortError')aviso(msgErro(e))}
+}
+// Só compara com o app cujo nome aparece no arquivo (ex.: "Tom-Horas-...").
+function naPasta(e){
+  if(!S.pasta)return null;
+  const limpo=s=>sem(s).replace(/[^a-z0-9]/g,''),p=limpo(prod(e.produtoId)?.nome);
+  return S.pasta.achados.filter(a=>limpo(a.arquivo.split('/').pop()).includes(p)&&a.plataforma===e.plataforma&&a.plano===sem(e.plano))
+    .reduce((m,a)=>!m||versaoMaior(a.versao,m.versao)?a:m,null);
+}
+
+// ---------- telas ----------
+const vazio=t=>`<p class="mut">${t}</p>`;
+const painel=(titulo,corpo,extra='')=>`<div class="panel"><div class="ph"><h3>${titulo}</h3>${extra}</div>${corpo}</div>`;
+const barras=(pares,fmt=x=>x)=>{const max=Math.max(1,...pares.map(p=>p[1]));return pares.length?`<div class="hb">${pares.map(([n,v])=>`<span>${esc(n)}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><span>${fmt(v)}</span>`).join('')}</div>`:vazio('Sem dados ainda.')};
+const agrupar=(l,chave,valor=()=>1)=>{const m={};for(const x of l){const k=chave(x)||'Não informado';m[k]=(m[k]||0)+valor(x)}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const porData=(a,b)=>String(b.data).localeCompare(a.data);
+const vendaLi=v=>`<div class="li"><button class="abre grow" data-a="venda" data-id="${esc(v.id)}"><b>${esc(nomeCli(v.clienteId))}</b><span class="mut">${fData(v.data)} · ${esc(nomeProd(v.produtoId))} ${esc(v.plano)} · ${esc(v.plataforma)}${v.aparelho?' · '+esc(v.aparelho):''}</span></button>
+  <span>${R$(v.valor)}</span>${v.etapa==='vendido'?`<span class="pill ${v.pagamento==='Pendente'?'hoje':'ok'}">${esc(v.pagamento)}</span><span class="pill ${v.enviado?'ok':'atras'}">${v.enviado?'Código enviado':'Falta enviar'}</span>`:`<span class="pill">${esc(ETAPAS.find(e=>e[0]===v.etapa)?.[1])}</span>`}</div>`;
+const tarefaLi=t=>{const z=zap(cli(t.clienteId));return `<div class="li"><button class="btn" data-a="concluir" data-id="${esc(t.id)}" aria-label="${t.feito?'Reabrir':'Concluir'}">${t.feito?'↺':'✓'}</button>
+  <button class="abre grow" data-a="tarefa" data-id="${esc(t.id)}"><b>${esc(t.titulo)}</b><span class="mut">${esc(t.clienteId?nomeCli(t.clienteId):'')}</span></button>
+  <span class="pill ${t.feito?'':t.prazo<hoje()?'atras':t.prazo===hoje()?'hoje':''}">${fData(t.prazo)}</span>${z?`<a class="btn" href="${esc(z)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>`};
+const antigoLi=v=>{const e=entregaDe(v),c=cli(v.clienteId),msg=`Olá, ${(c?.nome||'').split(' ')[0]}! Saiu a versão ${e.versao} do ${nomeProd(v.produtoId)}.${linkOk(e.instalar)?' Instale por aqui: '+e.instalar:' Vou te enviar o arquivo.'}`;
+  return `<div class="li"><span class="grow"><b>${esc(nomeCli(v.clienteId))}</b><span class="mut">${esc(nomeProd(v.produtoId))} ${esc(v.plano)} · ${esc(v.plataforma)} · tem ${esc(v.versao)}, atual ${esc(e.versao)}</span></span>
+  ${zap(c)?`<a class="btn" href="${esc(zap(c,msg))}" target="_blank" rel="noopener">Abrir mensagem</a>`:''}<button class="btn" data-a="atualizado" data-id="${esc(v.id)}">Já atualizou</button></div>`};
+const bloco=(cor,t,v,sub,tela)=>`<button class="tile" style="background:${cor}" data-tela="${tela}"><small>${t}</small><strong>${v}</strong><em>${sub}</em></button>`;
+
+const TELAS=[['inicio','Início'],['funil','Funil'],['vendas','Vendas'],['clientes','Clientes'],['apps','Apps'],['pauta','Pauta'],['financeiro','Financeiro'],['relatorios','Relatórios'],['ajustes','Ajustes'],['manual','Manual']];
+const R={
+inicio(){
+  const vd=vendidas(),lib=vd.filter(v=>v.enviado||v.aparelho),mes=hoje().slice(0,7),doMes=vd.filter(v=>String(v.data).startsWith(mes)),meta=num(S.config.metas?.venda);
+  const funil=S.vendas.filter(v=>!['vendido','perdido'].includes(v.etapa));
+  return `<h2>Olá${S.perfil.nome?', '+esc(S.perfil.nome):''}</h2>
+  ${!S.produtos.length?painel('Comece por aqui',`<p>Nenhum app cadastrado ainda.</p><div class="bts"><button class="btn pri" data-a="iniciais">Cadastrar Tom Horas e GC Frotas</button><button class="btn" data-a="produto">Cadastrar outro app</button></div>`):''}
+  <div class="tiles">
+   ${bloco('#1F7A4A','Recebido',R$(soma(recebidas())),`no mês: ${R$(soma(doMes.filter(v=>!['Pendente','Cortesia'].includes(v.pagamento))))}`,'financeiro')}
+   ${bloco('#9A5B00','A receber',R$(soma(aReceber())),`${aReceber().length} venda(s) pendente(s)`,'vendas')}
+   ${bloco('#2F6DB5','Aparelhos liberados',lib.length,agrupar(lib,v=>v.plano).map(([n,q])=>esc(n)+' '+q).join(' · ')||'nenhum','vendas')}
+   ${bloco('#A35A22','No funil',funil.length,`${retornos().length} retorno(s) para hoje ou atrasado(s)`,'funil')}
+   ${bloco('#0F6E70','Cortesias',vd.filter(v=>v.pagamento==='Cortesia').length,`${vd.filter(v=>!v.enviado).length} sem código enviado`,'vendas')}
+   ${bloco('#B03A2E','Versão antiga',antigos().length,'clientes para avisar','apps')}
+  </div>
+  <div class="g2">
+   ${painel('Vendas do mês',meta?`<div class="bar"><i style="width:${Math.min(100,soma(doMes)/meta*100)}%"></i></div><span class="mut">${R$(soma(doMes))} de ${R$(meta)} (meta)</span>`:`<span>${R$(soma(doMes))} em ${doMes.length} venda(s)</span><span class="mut">Defina a meta em Financeiro.</span>`)}
+   ${painel('Por plataforma',barras(agrupar(lib,v=>v.plataforma)))}
+   ${painel('Retornos e tarefas de hoje',retornos().map(tarefaLi).join('')||vazio('Nada para hoje.'))}
+   ${painel('Últimas vendas',[...vd].sort(porData).slice(0,5).map(vendaLi).join('')||vazio('Nenhuma venda ainda.'))}
+  </div>`},
+funil(){return `<p class="mut">Mude a etapa na própria ficha. Vendido e Perdido abrem a ficha para completar e mostram os últimos 30 dias.</p><div class="kan">${ETAPAS.map(([k,n])=>{const l=S.vendas.filter(v=>v.etapa===k&&((k!=='vendido'&&k!=='perdido')||String(v.data)>=maisDias(-30)));
+  return `<div class="col"><h3>${n} (${l.length})</h3>${l.map(v=>`<div class="kc"><button class="abre" data-a="venda" data-id="${esc(v.id)}"><b>${esc(nomeCli(v.clienteId))}</b><br><span class="mut">${esc(nomeProd(v.produtoId))} ${esc(v.plano)} · ${R$(v.valor)}</span></button>
+   <select data-etapa="${esc(v.id)}" aria-label="Etapa">${ETAPAS.map(([o,t])=>`<option value="${o}" ${o===v.etapa?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`},
+vendas(){const b=sem(S.busca),l=vendidas().filter(v=>!b||sem([nomeCli(v.clienteId),nomeProd(v.produtoId),v.plano,v.aparelho,v.pagamento].join(' ')).includes(b)).sort(porData);
+  return `<input id="busca" placeholder="Buscar por cliente, app, aparelho, pagamento…" value="${esc(S.busca)}">${painel(`${l.length} venda(s) · ${R$(soma(l))}`,l.map(vendaLi).join('')||vazio('Nenhuma venda ainda. Use + Novo.'))}`},
+clientes(){const b=sem(S.busca),l=S.clientes.filter(c=>!b||sem(c.nome+' '+c.whatsapp).includes(b));
+  return `<input id="busca" placeholder="Buscar cliente…" value="${esc(S.busca)}">${painel(`${l.length} cliente(s)`,l.map(c=>{const vs=S.vendas.filter(v=>v.clienteId===c.id);return `<details data-c="${esc(c.id)}"><summary>${esc(c.nome)} <span class="mut">${vs.filter(v=>v.etapa==='vendido').length} compra(s)</span></summary>
+   <p class="mut">${esc(c.whatsapp||'sem WhatsApp')} · ${esc(c.origem)}${c.obs?' · '+esc(c.obs):''}</p><div class="bts">${zap(c)?`<a class="btn" href="${esc(zap(c))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="btn" data-a="cliente" data-id="${esc(c.id)}">Editar</button></div>${vs.map(vendaLi).join('')}</details>`}).join('')||vazio('Nenhum cliente ainda.'))}`},
+apps(){const old=antigos();
+  return `<div class="bts" style="margin:0"><button class="btn pri" data-a="produto">+ App</button><button class="btn" data-a="pasta">Conferir pasta das versões</button>${S.pasta?'<button class="btn" data-a="outraPasta">Escolher outra pasta</button>':''}</div>
+  ${S.pasta?`<p class="mut">Pasta "${esc(S.pasta.nome)}" lida só para consulta: ${S.pasta.achados.length} arquivo(s) com versão. Nada é alterado nela.</p>`:''}
+  ${SITS.map(s=>S.produtos.filter(p=>(p.situacao||SITS[0])===s).map(p=>{const es=S.entregas.filter(e=>e.produtoId===p.id).sort((a,b)=>(a.plano+a.plataforma).localeCompare(b.plano+b.plataforma));
+    return painel(`${esc(p.nome)} <span class="pill">${esc(s)}</span>`,`<span class="mut">${esc(p.entrega)} · ${planos(p).map(y=>esc(y.nome)+' '+R$(y.preco)).join(' · ')||'sem planos'}${p.obs?' · '+esc(p.obs):''}</span>
+     ${es.map(e=>{const a=naPasta(e);return `<div class="li"><button class="abre grow" data-a="entrega" data-id="${esc(e.id)}"><b>${esc(e.plano)} · ${esc(e.plataforma)} · ${esc(e.versao)}</b><span class="mut">${esc(e.pasta)}</span></button>
+       ${a?(a.versao===e.versao?'<span class="pill ok">igual à pasta</span>':`<button class="btn pri" data-a="usarVersao" data-id="${esc(e.id)}" data-v="${esc(a.versao)}">Pasta tem ${esc(a.versao)}: usar</button>`):S.pasta?'<span class="pill">não achada na pasta</span>':''}
+       ${linkOk(e.drive)?`<a class="btn" href="${esc(e.drive)}" target="_blank" rel="noopener">Drive</a>`:''}${linkOk(e.instalar)?`<button class="btn" data-a="copiar" data-id="${esc(e.id)}">Copiar link</button>`:''}</div>`}).join('')}`,
+     `<span><button class="btn" data-a="novaEntrega" data-id="${esc(p.id)}">+ Versão</button> <button class="btn" data-a="produto" data-id="${esc(p.id)}">Editar</button></span>`)}).join('')).join('')||vazio('Nenhum app cadastrado.')}
+  ${old.length?painel(`Clientes com versão antiga (${old.length})`,old.map(antigoLi).join('')):''}`},
+pauta(){const ab=S.tarefas.filter(t=>!t.feito).sort((a,b)=>String(a.prazo).localeCompare(b.prazo)),fe=S.tarefas.filter(t=>t.feito).slice(-10);
+  return painel('A fazer',ab.map(tarefaLi).join('')||vazio('Nada pendente.'),'<button class="btn" data-a="tarefa">+ Tarefa</button>')+painel('Feitas',fe.map(tarefaLi).join('')||vazio('Nenhuma.'))},
+financeiro(){
+  const meses=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return iso(d).slice(0,7)});
+  const nm=m=>m.split('-').reverse().join('/'),rec=recebidas(),gasto=soma(S.despesas),meta=num(S.config.metas?.venda);
+  return `<div class="tiles">${bloco('#1F7A4A','Recebido',R$(soma(rec)),'total','vendas')}${bloco('#B03A2E','Despesas',R$(gasto),'total','financeiro')}${bloco('#2F6DB5','Sobra',R$(soma(rec)-gasto),'recebido menos despesas','financeiro')}${bloco('#9A5B00','A receber',R$(soma(aReceber())),'pendentes','vendas')}</div>
+  <div class="g2">${painel('Recebido por mês',barras(meses.map(m=>[nm(m),soma(rec.filter(v=>String(v.data).startsWith(m)))]),R$))}
+  ${painel('Despesas por mês',barras(meses.map(m=>[nm(m),soma(S.despesas.filter(v=>String(v.data).startsWith(m)))]),R$))}
+  ${painel('A receber',aReceber().map(vendaLi).join('')||vazio('Nada pendente.'))}
+  ${painel('Despesas',[...S.despesas].sort(porData).map(x=>`<div class="li"><button class="abre grow" data-a="despesa" data-id="${esc(x.id)}"><b>${esc(x.desc)}</b><span class="mut">${fData(x.data)} · ${esc(x.produtoId?nomeProd(x.produtoId):'Geral')}</span></button><span>${R$(x.valor)}</span></div>`).join('')||vazio('Nenhuma despesa.'),'<button class="btn" data-a="despesa">+ Despesa</button>')}
+  ${painel('Meta de vendas por mês',`<span>${meta?R$(meta):'não definida'}</span><div><button class="btn" data-a="meta">Alterar meta</button></div>`)}</div>`},
+relatorios(){const vd=vendidas(),perd=S.vendas.filter(v=>v.etapa==='perdido');
+  return `<div class="bts" style="margin:0"><button class="btn" data-a="csvVendas">Baixar vendas (CSV)</button><button class="btn" data-a="csvClientes">Baixar clientes (CSV)</button></div>
+  <div class="g2">${painel('Faturamento por app',barras(agrupar(vd,v=>nomeProd(v.produtoId),v=>num(v.valor)),R$))}${painel('Vendas por plano',barras(agrupar(vd,v=>v.plano)))}
+  ${painel('Vendas por origem',barras(agrupar(vd,v=>cli(v.clienteId)?.origem)))}${painel('Por que não fechou',barras(agrupar(perd,v=>v.motivo)))}</div>`},
+ajustes(){const e=S.config.empresa||{};
+  return `<form class="panel" id="fEmpresa"><h3>Marca no app</h3><label for="eNome">Nome na barra</label><input id="eNome" value="${esc(e.nome)}">
+    <label for="eBarra">Cor da barra</label><input id="eBarra" type="color" value="${esc(e.corBarra||'#3B2A1E')}"><label for="eDest">Cor de destaque</label><input id="eDest" type="color" value="${esc(e.corDestaque||'#8F5C2B')}">
+    <div class="bts"><button class="btn pri">Salvar</button></div></form>
+  <form class="panel" id="fImportar"><h3>Trazer vendas da planilha</h3><p class="mut">Na aba Clientes da planilha, selecione só as linhas preenchidas (de Data até Observações), copie e cole aqui.</p>
+    <label for="iApp">De qual app são</label><select class="f" id="iApp">${opProd().map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select>
+    <label for="iTexto">Linhas copiadas</label><textarea id="iTexto" rows="4"></textarea><div class="bts"><button class="btn pri">Importar</button></div></form>
+  <div class="panel"><h3>Backup</h3><p class="mut">Guarde uma cópia de todos os dados num arquivo.</p><div><button class="btn" data-a="backup">Baixar backup</button></div>
+    <label for="restaurar">Restaurar de um arquivo</label><input id="restaurar" type="file" accept=".json,application/json"></div>
+  ${painelBanco()}
+  <div class="panel"><h3>Sobre</h3><span class="mut">versão ${APP.versao}</span>${rodapeGC()}</div>`},
+manual(){return [
+  ['Começar','Na primeira vez, toque em "Cadastrar Tom Horas e GC Frotas" no Início. Depois abra Apps > Editar e preencha os preços dos planos. Se já tem vendas na planilha, traga em Ajustes.'],
+  ['Fazer uma venda','Toque em + Novo > Venda. Escolha o cliente (ou escreva um novo), o app, o plano e a plataforma. Anote o número do aparelho e marque "Código enviado" depois de enviar. O código é gerado fora deste app.'],
+  ['Funil','Quem só perguntou entra como Interessado. O app cria um retorno para 2 dias (proposta: 3 dias). Quando vender ou perder, mude a etapa na ficha.'],
+  ['Versões','Em Apps cada plano e plataforma tem a versão atual. No PC, "Conferir pasta" lê os nomes dos arquivos e avisa se há versão diferente. Ele só lê: não altera, não publica nem apaga nada.'],
+  ['Avisar clientes','Quem tem versão antiga aparece no fim da tela Apps. "Abrir mensagem" monta o texto no WhatsApp; quem envia é você.'],
+  ['Backup','Em Ajustes > Backup, baixe o arquivo de vez em quando e guarde no Drive.'],
+].map(([t,x])=>painel(t,`<p style="margin:0">${x}</p>`)).join('')},
+};
+
+// ---------- banco e conta ----------
+function painelBanco(){
+  if(API.modo==='online')return painel('Banco e conta',`<span>Ligado à nuvem: projeto <b>${esc(API.banco.projeto)}</b></span><span class="mut">Conta: ${esc(S.user.email)}</span>
+    <div class="bts"><button class="btn" data-a="enviarLocal">Enviar os dados deste aparelho</button><button class="btn" data-a="sair">Sair da conta</button>${API.banco.fixo?'':'<button class="btn perigo" data-a="desligar">Desligar o banco neste aparelho</button>'}</div>`);
+  return `<form class="panel" id="fBanco"><h3>Banco e conta</h3><span class="mut">Hoje os dados ficam só neste aparelho. Faça o backup de vez em quando. Ligar o banco é opcional e pode ficar para depois.</span>
+    <details data-c="passos"><summary>Como ligar</summary><ol><li>Crie o projeto no Firebase (console.firebase.google.com) com a sua conta.</li><li>Ligue Authentication com e-mail e senha, e crie o Firestore.</li><li>Abaixo, escreva o e-mail da sua conta e toque em "Copiar regras"; cole em Firestore > Regras > Publicar.</li><li>Registre um app Web, copie o bloco firebaseConfig, cole abaixo e toque em "Salvar e ligar".</li><li>Na tela seguinte crie a conta (e-mail e senha). Depois, em Ajustes, envie os dados deste aparelho.</li></ol></details>
+    <label for="bEmail">E-mail da sua conta</label><input id="bEmail" type="email">
+    <div><button type="button" class="btn" data-a="regras">Copiar regras do banco</button></div>
+    <label for="bConfig">Bloco firebaseConfig do projeto</label><textarea id="bConfig" rows="6" placeholder="const firebaseConfig = { apiKey: ..., projectId: ... }"></textarea>
+    <div class="bts"><button class="btn pri">Salvar e ligar</button></div></form>`;
+}
+function lerConfig(texto){
+  const c={};for(const k of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){
+    const m=texto.match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)c[k]=m[1]}
+  return ['apiKey','authDomain','projectId','appId'].every(k=>c[k])?c:null;
+}
+async function copiarRegras(){
+  const email=$('#bEmail').value.trim().toLowerCase();
+  if(!/^[^\s'"\\@]+@[^\s'"\\@]+\.[a-z]{2,}$/.test(email))return aviso('Escreva o e-mail da sua conta primeiro.');
+  try{const r=await fetch('firestore.rules');if(!r.ok)throw 0;
+    const t=(await r.text()).replace("== 'EMAIL_DO_GESTOR'",()=>"== '"+email+"'");
+    await navigator.clipboard.writeText(t);aviso('Regras copiadas. Cole em Firestore > Regras > Publicar.')}
+  catch(e){aviso('Não consegui copiar as regras.')}
+}
+// Envia o que está só no aparelho e ainda não existe na nuvem (não sobrescreve nada).
+async function enviarLocal(){
+  try{const ops=[];
+    for(const col of COLECOES){const la=new Set((await API.consultar(col,[])).map(x=>x.id));
+      for(const {id,...data} of await API.doAparelho(col))if(!la.has(id)&&!(col==='config'&&id==='perfil'))ops.push({col,id,op:'set',data})}
+    if(!ops.length)return aviso('Não há nada deste aparelho para enviar.');
+    if(!confirm(`Enviar ${ops.length} registro(s) deste aparelho para a nuvem?`))return;
+    for(let i=0;i<ops.length;i+=400)await API.lote(ops.slice(i,i+400));
+    aviso(ops.length+' registro(s) enviados.')}
+  catch(e){aviso(msgErro(e))}
+}
+const voltarLocal=()=>API.modo==='online'&&!API.banco.fixo?'<button type="button" class="btn" data-a="desligar">Voltar a usar só neste aparelho</button>':'';
+function telaFalha(e){$('#raiz').innerHTML='<div class="entrada"><div class="panel"><h1>Não consegui abrir o banco</h1><p>'+esc(msgErro(e))+'</p>'+voltarLocal()+'</div></div>'}
+
+function desenhar(){
+  if(!S.perfil)return;
+  const a=document.activeElement,fid=a?.id&&a.closest('main')?a.id:null;
+  const valores=[...document.querySelectorAll('main input,main textarea')].map(i=>[i.id,i.value]);
+  const abertos=[...document.querySelectorAll('details[open]')].map(d=>d.dataset.c);
+  const e=S.config.empresa||{},n=retornos().length;
+  $('#raiz').innerHTML=`<div class="app"><aside class="side"><div class="marca"><b>${esc(e.nome||APP.nome)}</b><small>GC Sistemas · Vendas</small></div>
+    <nav class="nav" aria-label="Telas">${TELAS.map(([k,t])=>`<button data-tela="${k}" ${k===S.tela?'aria-current="page"':''}>${t}${k==='pauta'&&n?`<span class="bdg">${n}</span>`:''}</button>`).join('')}</nav><div class="ver">versão ${APP.versao}</div></aside>
+    <div><header class="top"><h1>${TELAS.find(t=>t[0]===S.tela)[1]}</h1><button class="btn" data-a="olho">${S.oculto?'Mostrar valores':'Esconder valores'}</button><button class="btn pri" data-a="novo">+ Novo</button></header><main>${R[S.tela]()}</main></div></div>`;
+  for(const [id,v] of valores){const i=id&&document.getElementById(id);if(i&&i.type!=='file'&&i.type!=='color')i.value=v}
+  for(const c of abertos){const d=document.querySelector(`details[data-c="${c}"]`);if(d)d.open=true}
+  if(fid){const el=document.getElementById(fid);if(el){el.focus();if(el.id==='busca')el.setSelectionRange(el.value.length,el.value.length)}}
+  ligar();
+}
+function ligar(){
+  const b=$('#busca');if(b)b.oninput=()=>{S.busca=b.value;desenhar()};
+  document.querySelectorAll('[data-etapa]').forEach(s=>s.onchange=()=>mudarEtapa(s.dataset.etapa,s.value));
+  const fb=$('#fBanco');if(fb)fb.onsubmit=ev=>{ev.preventDefault();const c=lerConfig($('#bConfig').value);
+    if(!c)return aviso('Não achei apiKey, authDomain, projectId e appId. Cole o bloco inteiro.');
+    if(confirm(`Ligar o app ao projeto ${c.projectId}? Os dados deste aparelho continuam guardados.`))API.ligarBanco(c)};
+  const fe=$('#fEmpresa');if(fe)fe.onsubmit=ev=>{ev.preventDefault();salvar([{col:'config',id:'empresa',op:'set',data:{nome:$('#eNome').value.trim(),corBarra:$('#eBarra').value,corDestaque:$('#eDest').value}}],'Salvo.')};
+  const fi=$('#fImportar');if(fi)fi.onsubmit=ev=>{ev.preventDefault();importar($('#iApp').value,$('#iTexto').value)};
+  const r=$('#restaurar');if(r)r.onchange=()=>restaurar(r);
+}
+
+// Colunas da planilha: Data, Nome, WhatsApp, Número do aparelho, Versão (plano), Plataforma, Valor, Pagamento, Código enviado, Observações.
+async function importar(produtoId,texto){
+  if(!produtoId)return aviso('Cadastre o app antes (tela Apps).');
+  const ops=[],novos={};let n=0,repetidas=0,puladas=0;
+  for(const linha of texto.split(/\r?\n/)){
+    if(!linha.trim())continue;
+    const c=linha.split('\t').map(x=>x.trim()),d=c[0]?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if(!d||!c[1]){puladas++;continue}
+    const [,nome,whatsapp='',aparelho='',plano='',plataforma='',valor='',pg='',enviado='',obs='']=c;
+    const data=(d[3].length===2?'20'+d[3]:d[3])+'-'+pad(d[2])+'-'+pad(d[1]);
+    if(S.vendas.some(v=>v.produtoId===produtoId&&v.data===data&&v.aparelho===aparelho&&sem(nomeCli(v.clienteId))===sem(nome))){repetidas++;continue}
+    let id=S.clientes.find(x=>sem(x.nome)===sem(nome))?.id||novos[sem(nome)];
+    if(!id){const o=novo('clientes',{nome,whatsapp,origem:'',obs:''});ops.push(o);id=novos[sem(nome)]=o.id}
+    const v={clienteId:id,produtoId,plano:planos(prod(produtoId)).find(y=>sem(y.nome)===sem(plano))?.nome||plano,plataforma:PLATS.find(p=>sem(p)===sem(plataforma))||plataforma,etapa:'vendido',data,valor:num(valor),
+      pagamento:PAGTOS.find(p=>sem(p)===sem(pg))||'Pendente',aparelho,enviado:sem(enviado)==='sim',obs,endereco:'',motivo:''};
+    v.versao=entregaDe(v)?.versao||'';ops.push(novo('vendas',v));n++;
+  }
+  if(!n)return aviso(repetidas?'Essas vendas já estavam no app.':'Não reconheci nenhuma linha. Copie direto da planilha, começando pela coluna Data.');
+  if(!confirm(`Importar ${n} venda(s)?${repetidas?` ${repetidas} já existiam.`:''}${puladas?` ${puladas} linha(s) sem data ou nome ficam de fora.`:''}`))return;
+  const campo=$('#iTexto');if(campo)campo.value='';
+  for(let i=0;i<ops.length;i+=400)if(!await salvar(ops.slice(i,i+400),n+' venda(s) importada(s).'))return;
+}
+function baixar(nome,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nome;a.click()}
+// Aspas em tudo e apóstrofo antes de = + - @ (o Excel trataria como fórmula).
+const csv=linhas=>'\ufeff'+linhas.map(l=>l.map(x=>{let s=String(x??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+async function restaurar(inp){
+  const f=inp.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d?.colecoes)throw new Error('Este arquivo não é um backup deste app.');
+    const ops=[];for(const [col,docs] of Object.entries(d.colecoes))if(COLECOES.includes(col))for(const {id,...data} of docs)ops.push({col,id,op:'set',data});
+    if(confirm(`Restaurar ${ops.length} registros? Os que tiverem o mesmo código serão substituídos.`)){for(let i=0;i<ops.length;i+=400)await API.lote(ops.slice(i,i+400));aviso('Backup restaurado.')}}
+  catch(e){aviso(msgErro(e))}inp.value='';
+}
+function menuNovo(){
+  const d=$('#dlg');d.innerHTML=`<h3>Novo</h3><div class="bts">${[['venda','Venda ou interesse'],['cliente','Cliente'],['produto','App'],['tarefa','Tarefa'],['despesa','Despesa']].map(([a,t])=>`<button class="btn" data-a="${a}">${t}</button>`).join('')}<button class="btn" data-a="fechar">Fechar</button></div>`;d.showModal();
+}
+
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('[data-tela]');if(t){S.tela=t.dataset.tela;S.busca='';desenhar();scrollTo(0,0);return}
+  const b=ev.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,acha=l=>l.find(x=>x.id===id);
+  if($('#dlg').open&&$('#dlg').contains(b))$('#dlg').close();
+  switch(b.dataset.a){
+    case 'novo':menuNovo();break;
+    case 'venda':formVenda(id&&acha(S.vendas));break;
+    case 'cliente':formCliente(id&&acha(S.clientes));break;
+    case 'produto':formProduto(id&&acha(S.produtos));break;
+    case 'entrega':formEntrega(acha(S.entregas));break;
+    case 'novaEntrega':formEntrega(null,id);break;
+    case 'tarefa':formTarefa(id&&acha(S.tarefas));break;
+    case 'despesa':formDespesa(id&&acha(S.despesas));break;
+    case 'concluir':await salvar([{col:'tarefas',id,op:'update',data:{feito:!acha(S.tarefas).feito}}],'Salvo.');break;
+    case 'atualizado':{const v=acha(S.vendas);await salvar([{col:'vendas',id,op:'update',data:{versao:entregaDe(v).versao}}],'Versão do cliente atualizada.');break}
+    case 'iniciais':await appsIniciais();break;
+    case 'pasta':await conferirPasta();break;
+    case 'outraPasta':await conferirPasta(true);break;
+    case 'usarVersao':await salvar([{col:'entregas',id,op:'update',data:{versao:b.dataset.v}}],'Versão atualizada.');break;
+    case 'copiar':try{await navigator.clipboard.writeText(acha(S.entregas).instalar);aviso('Link copiado.')}catch(e){aviso('Não consegui copiar.')}break;
+    case 'meta':formulario('Meta de vendas por mês',[{k:'venda',l:'Valor (R$)',v:S.config.metas?.venda}],o=>salvar([{col:'config',id:'metas',op:'set',data:{venda:num(o.venda)}}],'Meta salva.'));break;
+    case 'olho':S.oculto=!S.oculto;desenhar();break;
+    case 'csvVendas':baixar('vendas.csv',csv([['Data','Cliente','WhatsApp','App','Plano','Plataforma','Aparelho','Versão','Valor','Pagamento','Código enviado','Observações'],...vendidas().map(v=>[fData(v.data),nomeCli(v.clienteId),cli(v.clienteId)?.whatsapp,nomeProd(v.produtoId),v.plano,v.plataforma,v.aparelho,v.versao,String(num(v.valor)).replace('.',','),v.pagamento,v.enviado?'Sim':'Não',v.obs])]),'text/csv');break;
+    case 'csvClientes':baixar('clientes.csv',csv([['Nome','WhatsApp','Origem','Observações'],...S.clientes.map(c=>[c.nome,c.whatsapp,c.origem,c.obs])]),'text/csv');break;
+    case 'backup':{const d={app:APP.nome,versao:APP.versao,em:new Date().toISOString(),colecoes:{}};
+      for(const c of COLECOES)d.colecoes[c]=await API.consultar(c,[]);
+      baixar('Gestao-de-Sistemas-backup-'+hoje()+'.json',JSON.stringify(d,null,1),'application/json');break}
+    case 'sair':await API.sair();break;
+    case 'regras':await copiarRegras();break;
+    case 'enviarLocal':await enviarLocal();break;
+    case 'desligar':if(confirm('Voltar a usar só neste aparelho? Os dados da nuvem continuam lá.'))API.desligarBanco();break;
+    case 'esqueci':{const e=$('#email').value.trim();if(!e)return aviso('Digite o e-mail primeiro.');
+      try{await API.resetSenha(e);aviso('Enviamos um e-mail para trocar a senha.')}catch(x){aviso(msgErro(x))}break}
+  }
+});
+
+// ---------- entrada e dados ----------
+let erroEntrada='';
+async function telaEntrada(){
+  let primeiro;try{primeiro=!(await API.temDono())}catch(e){return telaFalha(e)}
+  $('#raiz').innerHTML=`<div class="entrada"><form class="panel" id="fEntrada"><h1>${esc(APP.nome)}</h1><p class="mut">GC Sistemas · vendas dos apps</p>
+    ${primeiro?'<p><b>Primeiro acesso:</b> crie o seu login.</p><label for="nome">Seu nome</label><input id="nome" required>':''}
+    <label for="email">E-mail</label><input id="email" type="email" required autocomplete="email">
+    <label for="senha">Senha</label><input id="senha" type="password" required minlength="6">
+    <p class="neg" role="alert">${esc(erroEntrada)}</p><button class="btn pri">${primeiro?'Criar meu acesso':'Entrar'}</button>
+    ${primeiro?'':'<button type="button" class="btn" data-a="esqueci">Esqueci a senha</button>'}${voltarLocal()}${rodapeGC()}</form></div>`;
+  $('#fEntrada').onsubmit=async ev=>{ev.preventDefault();erroEntrada='';const email=$('#email').value.trim().toLowerCase(),senha=$('#senha').value;
+    try{if(primeiro){S.criando=true;const u=await API.primeiroAcesso($('#nome').value.trim(),email,senha);S.criando=false;await aoUsuario(u)}else await API.entrar(email,senha)}
+    catch(e){S.criando=false;erroEntrada=msgErro(e);telaEntrada()}};
+}
+function aplicarMarca(){const e=S.config.empresa||{},r=document.documentElement.style;if(e.corBarra)r.setProperty('--barra',e.corBarra);if(e.corDestaque)r.setProperty('--dest',e.corDestaque)}
+function escutar(){
+  for(const col of COLECOES)S.paradas.push(API.ouvir(col,[],l=>{
+    if(col==='config'){S.config=Object.fromEntries(l.map(d=>[d.id,d]));aplicarMarca()}
+    else S[col]=col==='clientes'||col==='produtos'?l.sort((a,b)=>String(a.nome).localeCompare(b.nome)):l;
+    desenhar()},e=>aviso(msgErro(e))));
+}
+async function aoUsuario(u){
+  if(S.criando)return;
+  S.user=u;S.perfil=null;S.paradas.forEach(f=>f());S.paradas=[];if($('#dlg').open)$('#dlg').close();
+  if(!u)return telaEntrada();
+  let p=null;try{p=await API.perfil(u.uid)}catch(e){}
+  if(!p||!p.ativo||p.papel!=='gestor'){erroEntrada='Este login não tem acesso.';await API.sair();return}
+  S.perfil=p;desenhar();escutar();
+}
+API.aoErroFila(e=>aviso('Uma gravação feita sem internet foi recusada: '+msgErro(e)));
+API.iniciar(aoUsuario).catch(telaFalha);
+</script>
+</body>
+</html>
