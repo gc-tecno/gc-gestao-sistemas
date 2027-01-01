@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir rápido e funcionar com internet fraca.
 // A CADA VERSÃO PUBLICADA, troque o número em C: é isso que faz todos receberem a atualização.
-const C = 'gc-gestao-sistemas-v2';
+const C = 'gc-gestao-sistemas-v3';
 const ARQ = ['./', 'index.html', 'dados.js', 'dados_local.js', 'dados_nuvem.js', 'firestore.rules', 'firebase-config.js', 'empresa.js', 'privacidade.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   // allSettled: no modo offline não existe firebase-config.js, e isso não pode travar a instalação.

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestão de Sistemas</title>
 <meta name="description" content="GC Sistemas · vendas dos apps">
-<meta name="theme-color" content="#3B2A1E">
+<meta name="theme-color" content="#143A40">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script src="empresa.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--barra:#3B2A1E;--dest:#8F5C2B;
---bg:light-dark(#F3F1EE,#14100D);--surf:light-dark(#fff,#1E1813);--sunk:light-dark(#ECE8E2,#2A221C);--ink:light-dark(#221A14,#F1EAE2);--mut:light-dark(#6B5F56,#A99D92);--line:light-dark(#E2DCD4,#3A3029);
+:root{color-scheme:light dark;--barra:#143A40;--dest:#1F7F78;
+--bg:light-dark(#EEF3F3,#081A1D);--surf:light-dark(#fff,#0F272B);--sunk:light-dark(#E2ECEB,#17363B);--ink:light-dark(#11282B,#E8F3F2);--mut:light-dark(#52696B,#93ADAE);--line:light-dark(#D3E0DF,#1F444A);
 --side:light-dark(var(--barra),color-mix(in srgb,var(--barra) 40%,#000));--wood:light-dark(var(--dest),color-mix(in srgb,var(--dest) 60%,#fff));
 --pos:light-dark(#1F7A4A,#5CC08A);--neg:light-dark(#B03A2E,#F07A6A);--warn:light-dark(#9A5B00,#E8A93A)}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +78,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{font-weight:600;c
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 import * as API from './dados.js';
 
-const APP={id:'gc-gestao-sistemas',nome:'Gestão de Sistemas',versao:'0.3.0'};
+const APP={id:'gc-gestao-sistemas',nome:'Gestão de Sistemas',versao:'0.4.0'};
 const EMP=window.GC_EMPRESA||{};
 const COLECOES=['produtos','entregas','clientes','vendas','tarefas','despesas','config'];
 const ETAPAS=[['interessado','Interessado'],['testando','Testando'],['proposta','Proposta'],['vendido','Vendido'],['perdido','Perdido']];
@@ -350,7 +350,7 @@ relatorios(){const vd=vendidas(),perd=S.vendas.filter(v=>v.etapa==='perdido');
   ${painel('Vendas por origem',barras(agrupar(vd,v=>cli(v.clienteId)?.origem)))}${painel('Por que não fechou',barras(agrupar(perd,v=>v.motivo)))}</div>`},
 ajustes(){const e=S.config.empresa||{};
   return `<form class="panel" id="fEmpresa"><h3>Marca no app</h3><label for="eNome">Nome na barra</label><input id="eNome" value="${esc(e.nome)}">
-    <label for="eBarra">Cor da barra</label><input id="eBarra" type="color" value="${esc(e.corBarra||'#3B2A1E')}"><label for="eDest">Cor de destaque</label><input id="eDest" type="color" value="${esc(e.corDestaque||'#8F5C2B')}">
+    <label for="eBarra">Cor da barra</label><input id="eBarra" type="color" value="${esc(e.corBarra||'#143A40')}"><label for="eDest">Cor de destaque</label><input id="eDest" type="color" value="${esc(e.corDestaque||'#1F7F78')}">
     <div class="bts"><button class="btn pri">Salvar</button></div></form>
   <form class="panel" id="fImportar"><h3>Trazer vendas da planilha</h3><p class="mut">Na aba Clientes da planilha, selecione só as linhas preenchidas (de Data até Observações), copie e cole aqui.</p>
     <label for="iApp">De qual app são</label><select class="f" id="iApp">${opProd().map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select>
